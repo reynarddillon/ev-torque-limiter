@@ -361,6 +361,7 @@ void loop() {
   bool bolehGanti = throttleNol && pwmF < 1;
 
   // ---- 3. Tombol ----
+  unsigned long tTombol = millis();
   uint8_t evMode = cekTombol(0);
   uint8_t evSesi = cekTombol(1);
 
@@ -383,6 +384,7 @@ void loop() {
   if (evSesi == 1) {
     if (!sesiAktif) mulaiSesi(); else akhiriSesi();
   }
+  tRamp += millis() - tTombol;                        // jeda bip tidak dihitung sebagai waktu naik torsi
 
   // ---- 4. Interlock gas + permintaan torsi dari gas ----
   if (throttleNol) {

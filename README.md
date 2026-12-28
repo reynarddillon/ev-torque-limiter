@@ -16,6 +16,7 @@ Tugas Besar EL2150 Sistem Digital dan Mikroprosesor, STEI ITB, 2026 (Kelompok K1
 - **Traction control berbasis model:** menghitung percepatan menikung dari kecepatan dan sudut setir. Torsi ditahan di atas 85% batas cengkeraman ban dan diturunkan di atas 95%.
 - **Alarm gas:** LED dan buzzer aktif saat gas melewati 50%.
 - **Pengaman:** motor baru bisa berputar setelah gas pernah di posisi 0, dan gas dari HP menjadi 0 jika sinyalnya hilang lebih dari 0,5 s.
+- **Proteksi arus:** torsi diturunkan di atas 1000 mA dan motor diputus di atas 1500 mA. Kalau sensor arus gagal saat dinyalakan, proteksi ini mati dan LCD menampilkan `ERR mA`.
 - **Dashboard web:** dilayani ESP32 lewat WiFi sendiri, dibuka dari HP atau tablet.
 
 | Dashboard | Lingkaran gesek ban dan grafik torsi |
@@ -110,6 +111,9 @@ Putaran motor saat traction control bekerja:
 
 ## Batasan
 
+- Proteksi arus belum pernah terpicu saat pengujian, karena motor diuji tanpa beban. Batas 1000 mA dan 1500 mA masih nilai sementara.
+- Waktu torsi mode NORMAL (0,5 s) belum ada di log pengujian.
+- Program berhenti sebentar saat bip tombol (sekitar 0,2 s), dan selama itu arus tidak dipantau.
 - Traction control memakai perhitungan model, bukan pengukuran selip roda.
 - Kondisi jalan (kering atau basah) dipilih manual.
 - ACS712 5A membaca sekitar 26 mA per langkah ADC, jadi arus tanpa beban terbaca kasar.

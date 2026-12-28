@@ -123,3 +123,7 @@ Putaran motor saat traction control bekerja:
 
 - Reynard Dillon
 - Rekan satu tim
+
+## Lisensi
+
+[MIT](LICENSE)

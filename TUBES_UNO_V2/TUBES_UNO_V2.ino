@@ -26,7 +26,7 @@
    - Tegangan baterai tidak diukur (ACS712 hanya mengukur arus), jadi kolom
      Tegangan di Serial Monitor, data volt ke ESP32, dan bar Baterai di HP dihapus.
      Kode ESP32 harus memakai TUBES_ESP32_V2 (format data berubah).
-   - Tampilan LCD tidak berubah.
+   - Tampilan LCD tidak berubah, kecuali tulisan ERR mA kalau sensor arus gagal.
 
    PRINSIP
    1. Pembatas laju torsi (inti sistem)
@@ -590,7 +590,8 @@ void loop() {
         else if (!siap) snprintf(l1, sizeof(l1), "%s %c%3d%% P -- %c", NAMA_MODE[modeIdx], sg, persen, fs);
         else            snprintf(l1, sizeof(l1), "%s %c%3d%% P%3d%%%c", NAMA_MODE[modeIdx], sg, persen, pwmPersen, fs);
         char fl = trip ? '!' : (arusDibatasi ? 'A' : (tcAktif ? 'C' : (rampMenahan ? 'R' : ' ')));
-        snprintf(l2, sizeof(l2), "%4dmA %4drpm %c", (int)arusTampil, (int)rpm, fl);
+        if (acsOK) snprintf(l2, sizeof(l2), "%4dmA %4drpm %c", (int)arusTampil, (int)rpm, fl);
+        else       snprintf(l2, sizeof(l2), "ERR mA %4drpm %c", (int)rpm, fl);   // sensor arus gagal
       }
       lcd->setCursor(0, 0); lcd->print(l1);
       lcd->setCursor(0, 1); lcd->print(l2);
